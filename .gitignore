@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.log
+*.bak
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+build/
+install/
+log/

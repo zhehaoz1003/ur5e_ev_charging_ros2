@@ -1,0 +1,130 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <model name="charging_socket">
+    <static>true</static>
+    <link name="socket_base_link">
+      
+      <!-- 1. 支撑立柱/底座 (Pillar Stand: 20cm x 20cm x 30cm) -->
+      <visual name="stand_visual">
+        <pose>0.05 0 -0.22 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.20 0.20 0.26</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.2 0.2 0.22 1.0</ambient>
+          <diffuse>0.3 0.3 0.33 1.0</diffuse>
+        </material>
+      </visual>
+      <collision name="stand_collision">
+        <pose>0.05 0 -0.22 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.20 0.20 0.26</size>
+          </box>
+        </geometry>
+      </collision>
+
+      <!-- 2. 插座主面板 (Faceplate: 18cm 宽 x 22cm 高 x 4cm 厚) -->
+      <visual name="faceplate_visual">
+        <pose>0.04 0 0.02 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>0.08 0.18 0.22</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.15 0.15 0.18 1.0</ambient>
+          <diffuse>0.25 0.25 0.28 1.0</diffuse>
+        </material>
+      </visual>
+
+      <!-- 3. AprilTag / ArUco 视觉标靶板 (位于插孔上方 7cm 处，朝向 -X 前方) -->
+      <visual name="marker_visual">
+        <pose>-0.001 0 0.07 1.5707963 0 -1.5707963</pose>
+        <geometry>
+          <plane>
+            <normal>0 0 1</normal>
+            <size>0.08 0.08</size>
+          </plane>
+        </geometry>
+        <material>
+          <script>
+            <uri>model://charging_socket/materials/scripts</uri>
+            <uri>model://charging_socket/materials/textures</uri>
+            <name>ChargingSocket/Marker</name>
+          </script>
+        </material>
+      </visual>
+
+      <!-- 4. 插孔导向坡口 (Chamfer Ring: 橙色提示环与 45度倒角) -->
+      <visual name="chamfer_rim_visual">
+        <pose>-0.002 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.024</radius>
+            <length>0.006</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.9 0.45 0.05 1.0</ambient>
+          <diffuse>0.95 0.5 0.1 1.0</diffuse>
+        </material>
+      </visual>
+
+      <!-- 5. 插孔腔体内壁 (4 块包络刚体构成 30mm x 30mm x 75mm 矩形插孔) -->
+      <!-- 上侧壁 -->
+      <collision name="hole_top">
+        <pose>0.04 0 0.04 0 0 0</pose>
+        <geometry>
+          <box><size>0.08 0.16 0.05</size></box>
+        </geometry>
+      </collision>
+      <!-- 下侧壁 -->
+      <collision name="hole_bottom">
+        <pose>0.04 0 -0.04 0 0 0</pose>
+        <geometry>
+          <box><size>0.08 0.16 0.05</size></box>
+        </geometry>
+      </collision>
+      <!-- 左侧壁 -->
+      <collision name="hole_left">
+        <pose>0.04 0.04 0 0 0 0</pose>
+        <geometry>
+          <box><size>0.08 0.05 0.03</size></box>
+        </geometry>
+      </collision>
+      <!-- 右侧壁 -->
+      <collision name="hole_right">
+        <pose>0.04 -0.04 0 0 0 0</pose>
+        <geometry>
+          <box><size>0.08 0.05 0.03</size></box>
+        </geometry>
+      </collision>
+      <!-- 底板后限位 (Backstop: 插入 75mm 后阻挡) -->
+      <collision name="hole_backstop">
+        <pose>0.085 0 0 0 0 0</pose>
+        <geometry>
+          <box><size>0.02 0.05 0.05</size></box>
+        </geometry>
+      </collision>
+
+      <!-- 插孔视觉深色阴影渲染 -->
+      <visual name="hole_cavity_visual">
+        <pose>0.035 0 0 0 1.5707963 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.015</radius>
+            <length>0.07</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.05 0.05 0.05 1.0</ambient>
+          <diffuse>0.05 0.05 0.05 1.0</diffuse>
+        </material>
+      </visual>
+
+    </link>
+  </model>
+</sdf>
